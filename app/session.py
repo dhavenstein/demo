@@ -5,7 +5,7 @@ import random
 
 from fastapi import WebSocket, WebSocketDisconnect
 
-from app.game import GameState, StepResult, new_game, step, ticks_per_sec
+from app.game import Direction, GameState, StepResult, new_game, step, ticks_per_sec
 from app.leaderboard import Leaderboard
 from app.schemas import (
     ErrorMessage,
@@ -30,7 +30,7 @@ class Session:
         self._rng = rng or random.Random()
         self._state: GameState | None = None
         self._name: str = ""
-        self._pending_direction: str | None = None
+        self._pending_direction: Direction | None = None
         self._tick: int = 0
 
     async def run(self) -> None:
